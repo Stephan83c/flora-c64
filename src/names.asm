@@ -44,7 +44,9 @@ menu: { lda #$ef                 // M
         eor #15
         sta mu_goal
 !:      lda menu_on
-        beq show
+        bne !+
+        jmp show
+!:
         lda it0
         and #$20
         beq !+
@@ -65,6 +67,8 @@ menu: { lda #$ef                 // M
         lda secs
         beq !+
         dec secs
+        lda #8                   // the digits first: they also change place from 10 to 9
+        sta pos
 !:      ldx #23                  // three characters per sprite: see menu_place
 !:      lda model,x
         sta line,x

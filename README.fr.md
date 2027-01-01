@@ -11,7 +11,7 @@ de Johan Gielis, et tout est tiré au hasard : formes, couleurs, noms latins inv
 | | | |
 |---|---|---|
 | ![Anemera azurea](docs/azurea.png) | ![Heliantha carmina](docs/carmina.png) | ![Anemia borealis](docs/borealis.png) |
-| ![Begonisia rosea](docs/rosea.png) | ![Violalia lutea](docs/lutea.png) | |
+| ![Begonisia rosea](docs/rosea.png) | ![Violalia lutea](docs/lutea.png) | ![Anemera flammea et son papillon](docs/butterfly.png) |
 
 ## Lancer la démo
 
@@ -34,6 +34,8 @@ testée que dans VICE.
 - **Pétales** : produits de deux superformules (logarithmes ajoutés), 9 familles : ronds, étoile, cœur, franges, fer de lance, rubans, corolle,
   hélice, longs et courts.
 - **Feuilles** (7 familles) et **cœurs** (7 familles) sont aussi des superformules ; les graines, placées selon l'angle d'or, suivent le contour.
+- **Papillon** : ailes dessinées par la superformule pour chaque fleur, puis changées en sprites ; il arrive en volant et se pose sur le cœur.
+- **Lumière** : un anneau de lumière parcourt les pétales depuis le cœur, en changeant seulement les couleurs des cases.
 - **Peinture** : image en 16 couleurs, dégradés tramés, nervures et lumière, convertie en cases multicolores du centre vers le bord : la fleur s'ouvre.
 - **Noms** en italique proportionnelle, faits de sprites dans les bordures ouvertes.
 - **Musique** : une valse lente composée pour chaque fleur, avec des notes douces et accordées quand les pétales s'ouvrent.

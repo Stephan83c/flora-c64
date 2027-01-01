@@ -18,6 +18,8 @@
 .const HEARTS=7
 .const SECONDS=20                // time to look at a finished flower
 .const TITLE_RAMP=12*15-5*4
+.const WING_RAMP=TITLE_RAMP+5
+.const BFLY=$5300               // 16 sprites of the butterfly
 .const R_GREEN=8*15              // ramps of the stems and leaves
 #import "zp.asm"
 // cells around a centre, nearest first; distance in cells
@@ -75,7 +77,7 @@ start:  sei
         ldx #0
 !:      .for (var p=0;p<32;p++) {
         lda upper+p*256,x
-        .if (p<31) sta $e000+p*256,x
+        sta $e000+p*256,x        // the vectors, at the very end, are set later
         }
         inx
         beq !moved+
@@ -101,6 +103,7 @@ abort:  ldx #$ff                 // SPACE during the painting
         txs
 next:   lda #0
         sta pollen_on
+        jsr bfly_leave
         jsr name_out
         lda #7                   // the notes come down with the petals
         clc
@@ -137,11 +140,13 @@ plate:  lda #0
         jsr single
         lda #$ff
         sta pollen_on
-!w:     lda skip                 // SPACE, or the end of the countdown (see "menu")
-        bne !+
-        lda secs
+        jsr light_init
+        jsr bfly_build
+!w:     jsr wait_frame           // SPACE jumps to "abort"
+        jsr light_step
+        lda secs                 // end of the countdown (see "menu")
         bne !w-
-!:      jsr mus_request
+        jsr mus_request
         jmp next
 markc:  .text "FLORA"
 // messages of the presentation: credits, then how to start, twice, 4 seconds each
@@ -983,6 +988,7 @@ dissolve: {
 #import "convert.asm"
 #import "text.asm"
 #import "tables.asm"
+.errorif * > BFLY, "no room for the butterfly"
 // Loaded where sprites, screen and bitmap will be, then moved to the RAM under the KERNAL
 .pc = $5800 "Upper part"
 upper:
@@ -992,6 +998,7 @@ mark:   .text "FLORA"
 #import "fonts.asm"
 #import "title.asm"
 #import "names.asm"
+#import "butterfly.asm"
 upper_end:
 }
-.errorif * > $7800, "upper part too long"
+.errorif * > $77fa, "upper part too long"

@@ -14,7 +14,16 @@ ramps:  .byte 0,2,4,10,15,  0,2,4,10,1,   0,9,8,7,1      // rose
         .byte 0,9,5,5,13,   0,11,5,13,7,  0,6,5,3,13,  0,9,5,13,7   // leaves
         .fill 20,0
         .byte 0,4,10,15,1                                // title
+        .byte 1,1,1,1,1,  1,1,2,2,3                      // butterfly: bits of the sprites
 x16:    .fill 16,i*16
+// the same colours in a brighter light, for two nibbles at a time
+.var br=List().add(0,1,10,1,14,13,14,1,7,8,15,12,15,1,3,1)
+bright2: .fill 256, br.get(i>>4)*16+br.get(i&15)
+// column of the wings for the 24 columns of each position; $FF = empty
+.var ws=List().add(1,0.78,0.5,0.24)
+.function wing(c,s) { .var x=round(11.5+(c-11.5)/s)
+  .return x<0 || x>23 ? 255 : x }
+wing_x: .fill 96, wing(mod(i,24),ws.get(floor(i/24)))
 code:   .fill 64,0               // colour -> bits, for each of the 4 pixels of a byte
 rowl:   .fill 200, <(PIC+i*80)
 rowh:   .fill 200, >(PIC+i*80)

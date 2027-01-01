@@ -11,7 +11,7 @@ is drawn at random: shapes, colours, invented Latin names and music.
 | | | |
 |---|---|---|
 | ![Anemera azurea](docs/azurea.png) | ![Heliantha carmina](docs/carmina.png) | ![Anemia borealis](docs/borealis.png) |
-| ![Begonisia rosea](docs/rosea.png) | ![Violalia lutea](docs/lutea.png) | |
+| ![Begonisia rosea](docs/rosea.png) | ![Violalia lutea](docs/lutea.png) | ![Anemera flammea and its butterfly](docs/butterfly.png) |
 
 ## Run it
 
@@ -32,6 +32,8 @@ PAL (50 Hz) and NTSC (60 Hz) are detected at start. The PAL version runs on a C6
 
 - **Petals**: products of two superformulas (logarithms added), 9 families: round, star, heart, fringe, lance, ribbon, bell, pinwheel, long and short.
 - **Leaves** (7 families) and **hearts** (7 families) are superformulas too; the seeds sit on the golden angle and follow the outline.
+- **Butterfly**: wings drawn by the superformula for each flower, then turned into sprites; it flies in and rests on the heart.
+- **Light**: a ring of light runs over the petals from the heart, by changing the colours of the cells only.
 - **Painting**: 16-colour picture, dithered gradients, veins and light, converted to multicolour cells from the centre outwards: the flower opens.
 - **Names** in proportional italics, made of sprites in the opened borders.
 - **Music**: a slow waltz composed for each flower, with soft notes in tune when the petals open.

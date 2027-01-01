@@ -132,7 +132,11 @@ irq_pollen: {                    // line 51
         inc irqn
         ldx #7
         ldy #14
-!:      lda poy,x
+!:      cpx #4                   // the butterfly takes four sprites
+        bcs !p+
+        lda bst
+        bne butterfly
+!p:     lda poy,x
         sta $d001,y
         lda pox,x                // x / 2
         asl
@@ -164,10 +168,62 @@ irq_pollen: {                    // line 51
         lda pollen_on
         sta $d015
         jmp irq_end
+butterfly:
+        lda #$0f
+        sta $d01c
+        lda bsh                  // 2 x 2 sprites: $D010 has four bits already
+        lsr
+        lda bsh+1
+        rol
+        sta it0                  // right, left
+        asl
+        asl
+        ora it0
+        sta it0
+        lda $d010
+        asl
+        asl
+        asl
+        asl
+        ora it0
+        sta $d010
+        lda bsl
+        sta $d000
+        sta $d004
+        lda bsl+1
+        sta $d002
+        sta $d006
+        lda bpos+3
+        sta $d001
+        sta $d003
+        clc
+        adc #21
+        sta $d005
+        sta $d007
+        lda bframe
+        asl
+        asl
+        adc #(BFLY-$4000)/64
+        tax
+        .for (var i=0;i<4;i++) {
+        stx SCR+$3f8+i
+        inx
+        }
+        lda bcol
+        sta $d025
+        lda bcol+2
+        sta $d026
+        lda bcol+1
+        .for (var i=0;i<4;i++) sta $d027+i
+        lda pollen_on
+        ora #$0f
+        sta $d015
+        jmp irq_end
 }
 irq_low: {                       // line 238
         lda #0
         sta irqn
+        sta $d01c
         lda #5
         sta $d012
         lda #$ff
@@ -248,7 +304,8 @@ irq_low: {                       // line 238
 !up:    lda #0
         sta keyold
 !k:     jsr menu
-!m:     jsr mus_play
+!m:     jsr bfly_move
+        jsr mus_play
         jmp irq_end
 }
 irqn:   .byte 0
