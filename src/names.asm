@@ -260,22 +260,33 @@ make_name: {
 !:      lda name_t               // the last one has faded out
         bne !-
         sta line_n
-        jsr rand
-        and #15
+        lda rnd                  // 13 bits of the state of "rand", plus the colours drawn just before:
+        and #15                  // each of its 65535 states has a name of its own (tools/names.py)
         tax
-        :Words(genus)
-        jsr rand
+        :Words(words_g)
+        lda rnd+1
         and #7
+        tax
+        :Words(middle)
+        lda rnd
+        lsr
+        lsr
+        lsr
+        lsr
         tax
         :Words(ending)
         ldx line_n
         lda #32
         sta buf,x
         inc line_n
-        jsr rand
-        and #1
+        lda rnd+1                // 4 for each family of colours
+        and #$18
+        lsr
+        lsr
+        lsr
         sta t0
         lda fam
+        asl
         asl
         ora t0
         tax
@@ -286,10 +297,15 @@ make_name: {
         lda #<buf
         ldx #>buf
         jmp draw_name
+middle: .text "@OL@UR@AV@IM@EN@OD@IL@"
+ending: .text "ARIA@ANTHA@IA@ELLA@INA@ERA@ISIA@ALIA@ULA@ORA@ETTA@ONIA@OSA@IDIA@ERIA@ICA@"
+epithet: .text "ROSEA@CARMINA@RUBRA@BELLA@CAERULEA@AZUREA@MARINA@CYANEA@AUREA@LUTEA@SOLARIS@FLAVA@"
+        .text "VIOLACEA@PURPUREA@LILACINA@REGIA@IGNEA@FLAMMEA@ARDENS@RUTILA@ALBA@NIVEA@CANDIDA@LACTEA@"
+        .text "MAGICA@REGALIS@MIRABILIS@GRACILIS@GLACIALIS@BOREALIS@GELIDA@POLARIS@"
+}
+// placed after the sprites of the butterfly, see flora.asm
+.macro Genus() {
 genus:  .text "ROS@HELI@LILI@ASTR@CALEND@ORCH@MAGNOL@VIOL@CAMELL@DAHL@ANEM@NYMPH@BEGON@GENT@PRIMUL@CELEST@"
-ending: .text "ARIA@ANTHA@IA@ELLA@INA@ERA@ISIA@ALIA@"
-epithet: .text "ROSEA@CARMINA@CAERULEA@AZUREA@AUREA@LUTEA@VIOLACEA@PURPUREA@IGNEA@FLAMMEA@ALBA@NIVEA@"
-        .text "MAGICA@REGALIS@GLACIALIS@BOREALIS@"
 }
 // text at A/X (capitals, ends with 0), centred on 192 pixels: first letter large, the others small
 draw_name: {

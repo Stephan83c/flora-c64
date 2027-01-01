@@ -24,11 +24,13 @@ make flowers, very aesthetic". Shared knowledge base (not in this repository, in
 - Music (explicit request: something "floral"): waltz, soft bells + flute + bass, few accompaniment notes (constant plucked arpeggios were "tiring": do not bring them back), major or lydian, phrases of two bars picked from 8 (`phrases`, `plan`).
   Five soft notes of the current chord when a layer opens (upwards) and when the flower crumbles (downwards): `petal_note`, triangle released
   before its peak. A plucked harp glissando was judged too hard. Vibrato 3 cents.
+- Names: first word (16) + middle (8) + ending (16) + adjective (32, 4 per colour family), taken from the 16-bit state of `rand`, so each of its
+  65,535 states gives a different name. Run `tools/names.py` after any change to the words, to `rand`, or to the draws before `make_name`.
 - Butterfly (`butterfly.asm`): wings drawn by `draw_shape` in a corner of the picture once the flower is on the screen, then turned into
   16 sprites at $5300 (4 wing positions of 2 x 2 multicolour sprites). It takes sprites 0-3 from the pollen. States in `bst`.
 - Light: `light_step` brightens the colours of a ring of cells (`bright2`), copies of the originals at $A000. Nothing is redrawn.
 - Memory: music, names, title, butterfly and fonts are loaded at $5800-$77F9 then moved to $E000 (RAM under the KERNAL). **Nearly full**: about
-  190 bytes left there, and the code must end below $5300. The BBS can only start programs of 28 KB (28,672 bytes) at most.
+  85 bytes left there, 38 at $575A-$577F, and the code must end below $5300. The BBS can only start programs of 28 KB (28,672 bytes) at most.
 - **One big flower at a time** (explicit request, 2027-01-01): the bouquets of three were removed, do not bring them back.
 - Petals must **differ clearly from flower to flower** (explicit request: "the petals are always the same"): 9 families in `fam_t` (round, star, heart,
   fringe, lance, ribbon, bell, wheel, long and short), all seen before one repeats; 6 patterns; one flower in two changes family inside.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Makes src/fonts.asm: italic letters of the names (P052) and the big title (Z003), from the URW base 35 fonts.
 fonts.py [preview.png]. The result is kept in the repository: the fonts are only needed to change it."""
-import re, sys
+import sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 R = Path(__file__).resolve().parent.parent
@@ -14,13 +14,6 @@ for ch in LOW + CAPS:
     box = im.getbbox()
     if box[2] - box[0] > 16 or box[1] < 5 or box[3] > 26: print("cut:", ch, box)
     glyphs.append([sum((im.getpixel((box[0] + x, 5 + y)) and 255) // 255 << (15 - x) for x in range(16)) for y in range(H)]); brg.append(box[0] - 10); adv.append(round(f.getlength(ch)))
-# widest name
-t = (R / "src/names.asm").read_text()
-def words(l): return "".join(re.findall(r'\.text "([A-Z@]+)"', re.split(r"\n\w+:|\n}", t[t.index("\n" + l + ":") + 2:])[0])).split("@")[:-1]
-w = lambda s: sum(adv[LOW.index(c)] for c in s.lower()[1:]) + adv[26 + CAPS.index(s[0])]
-wl = lambda s: sum(adv[LOW.index(c)] for c in s.lower())
-widest = max((w(g + e), g + e) for g in words("genus") for e in words("ending")); ep = max((wl(x), x) for x in words("epithet"))
-print("widest:", widest, ep, "total", widest[0] + 5 + ep[0], "of 192")
 # big title: 4 levels of grey, wide pixels
 Z = 8; b = ImageFont.truetype(D + "Z003-MediumItalic.otf", 92 * Z)
 im = Image.new("L", (400 * Z, 160 * Z)); ImageDraw.Draw(im).text((40 * Z, 100 * Z), "Flora", font=b, fill=255, anchor="ls")

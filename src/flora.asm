@@ -989,6 +989,10 @@ dissolve: {
 #import "text.asm"
 #import "tables.asm"
 .errorif * > BFLY, "no room for the butterfly"
+.pc = BFLY+$400 "Words"
+words_g:
+        :Genus()
+.errorif * > SPRD, "no room for the words"
 // Loaded where sprites, screen and bitmap will be, then moved to the RAM under the KERNAL
 .pc = $5800 "Upper part"
 upper:
